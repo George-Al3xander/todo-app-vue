@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-import { type TaskFilter, TaskItem } from "@/entities/task";
 import { FilterButtons } from "@/features/filter-tasks";
 import { NewTaskForm } from "@/features/new-task-form";
+
+import { type TaskFilter, TaskItem } from "@/entities/task";
+
 import type { Task } from "@/shared/model";
 
 const tasks = ref<Task[]>([]);
