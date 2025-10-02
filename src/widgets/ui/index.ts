@@ -1,1 +1,1 @@
-export { default as TaskForm } from "./task-form.vue";
+export { default as TaskList } from "./task-list.vue";
