@@ -1,64 +1,30 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-
 import { FilterButtons } from "@/features/filter-tasks";
-import { NewTaskForm } from "@/features/new-task-form";
+import { NewTaskForm } from "@/features/new-task";
 
-import { type TaskFilter, TaskItem } from "@/entities/task";
+import { TaskItem, useTasksStore } from "@/entities/task";
 
-import type { Task } from "@/shared/model";
-
-const tasks = ref<Task[]>([]);
-const addNewTask = (title: string) => {
-    tasks.value.push({
-        id: crypto.randomUUID(),
-        title: title,
-        done: false,
-    });
-};
-const toggleDone = (id: string) => {
-    const task = tasks.value.find((task) => task.id === id);
-    if (task) {
-        task.done = !task.done;
-    }
-};
-const handleRemove = (id: string) => {
-    const index = tasks.value.findIndex((task) => task.id === id);
-    if (index >= 0) {
-        tasks.value.splice(index, 1);
-    }
-};
-
-const filter = ref<TaskFilter>("all");
-const filteredTasks = computed<Task[]>(() => {
-    switch (filter.value) {
-        case "todo":
-            return tasks.value.filter((t) => !t.done);
-        case "done":
-            return tasks.value.filter((t) => t.done);
-        default:
-            return tasks.value;
-    }
-});
-const changeFilter = (f: TaskFilter) => {
-    filter.value = f;
-};
+const tasksStore = useTasksStore();
 </script>
 
 <template>
-    <NewTaskForm @add-new-task="addNewTask" />
-    <h3 v-if="!tasks.length">Add a task to get started.</h3>
-    <FilterButtons v-else :current-filter="filter" @set-filter="changeFilter" />
-    <template v-if="filteredTasks.length">
+    <NewTaskForm @add-new-task="tasksStore.addTask" />
+    <h3 v-if="!tasksStore.tasks.length">Add a task to get started.</h3>
+    <FilterButtons
+        v-else
+        :current-filter="tasksStore.filter"
+        @set-filter="tasksStore.setFilter"
+    />
+    <template v-if="tasksStore.filteredTasks.length">
         <TaskItem
-            v-for="task in filteredTasks"
+            v-for="task in tasksStore.filteredTasks"
             :key="`task-item-${task.id}`"
             v-bind="task"
-            @toggle-done="toggleDone"
-            @handle-remove="handleRemove"
+            @toggle-done="tasksStore.toggleTaskDone"
+            @handle-remove="tasksStore.removeTask"
         />
     </template>
-    <p v-else>There are no tasks in the '{{ filter }}' category.</p>
+    <p v-else>There are no tasks in the '{{ tasksStore.filter }}' category.</p>
 </template>
 
 <style scoped></style>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TaskFilter } from "@/entities/task";
+import type { TaskFilter } from "@/shared/model";
 
 const filters: TaskFilter[] = ["all", "todo", "done"];
 

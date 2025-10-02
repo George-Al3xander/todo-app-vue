@@ -1,2 +1,2 @@
 export { TaskItem } from "./ui";
-export type { TaskFilter } from "./model";
+export { useTasksStore } from "./model";
