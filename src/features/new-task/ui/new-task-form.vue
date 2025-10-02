@@ -11,7 +11,7 @@ const emits = defineEmits<{
 
 const addNewTask = () => {
     if (isValid.value) {
-        emits("addNewTask", newTask.value);
+        emits("addNewTask", newTask.value.trim());
         newTask.value = "";
         isValid.value = false;
     }
@@ -23,7 +23,7 @@ const addNewTask = () => {
         <input
             v-model="newTask"
             :aria-invalid="!isValid"
-            @input="isValid = newTask.length >= TASK_MINIMUM_LENGTH"
+            @input="isValid = newTask.trim().length >= TASK_MINIMUM_LENGTH"
             type="text"
             name="task-input"
             placeholder="Enter task..."
